@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/_layout :: html}">
+<head>
+  <title th:fragment="pageTitle" th:text="'Task #' + ${task.id}">Task</title>
+</head>
+<body>
+<div th:fragment="content">
+  <h1 th:text="${task.title}">Task title</h1>
+  <p><strong>Status:</strong> <span th:text="${task.status}"></span></p>
+  <p><strong>Due:</strong> <span th:text="${task.dueDate}"></span></p>
+  <p><strong>Assignee:</strong>
+    <a th:if="${task.assignee != null}" th:href="@{|/users/${task.assignee.id}|}" th:text="${task.assignee.username}">alice</a>
+    <span th:unless="${task.assignee != null}">-</span>
+  </p>
+  <p th:text="${task.description}">Description...</p>
+</div>
+</body>
+</html>

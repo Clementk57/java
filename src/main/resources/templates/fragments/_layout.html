@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr" th:fragment="html">
+<head>
+  <meta charset="UTF-8"/>
+  <title th:text="${pageTitle} ?: 'Spring TODO'">Spring TODO</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+<header>
+  <nav>
+    <a th:href="@{/users}">Users</a> |
+    <a th:href="@{/tasks}">Tasks</a> |
+    <a th:href="@{/h2}">H2 Console</a>
+  </nav>
+</header>
+
+<main>
+  <div th:insert="~{::content}">Content</div>
+</main>
+
+<footer>
+  <small>Spring TODO • Demo</small>
+</footer>
+</body>
+</html>

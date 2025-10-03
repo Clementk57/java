@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/_layout :: html}">
+<head>
+  <title th:fragment="pageTitle" th:text="${mode == 'create'} ? 'New User' : 'Edit User'">User</title>
+</head>
+<body>
+<div th:fragment="content">
+  <h1 th:text="${mode == 'create'} ? 'Créer un utilisateur' : 'Modifier l’utilisateur'"></h1>
+
+  <form th:action="${mode == 'create'} ? @{/users} : @{|/users/${user.id}|}" th:object="${user}" method="post" class="card">
+    <div class="field">
+      <label>Username</label>
+      <input type="text" th:field="*{username}" required/>
+      <small class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></small>
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" th:field="*{email}" required/>
+      <small class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+    </div>
+
+    <div class="actions">
+      <a class="btn" th:href="@{/users}">Annuler</a>
+      <button class="btn primary" type="submit" th:text="${mode == 'create'} ? 'Créer' : 'Enregistrer'"></button>
+    </div>
+  </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/_layout :: html}">
+<head>
+  <title th:fragment="pageTitle" th:text="'User #' + ${user.id}">User</title>
+</head>
+<body>
+<div th:fragment="content">
+  <h1 th:text="${user.username}">alice</h1>
+  <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+
+  <h2>Tasks</h2>
+  <ul>
+    <li th:each="t : ${tasks}">
+      <a th:href="@{|/tasks/${t.id}|}" th:text="${t.title}">Task title</a>
+      (<span th:text="${t.status}">TODO</span>)
+    </li>
+  </ul>
+</div>
+</body>
+</html>
